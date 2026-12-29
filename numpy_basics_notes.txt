@@ -1,0 +1,282 @@
+NUMPY BASICS — QUICK NOTES
+==========================
+
+1. WHAT IS NUMPY?
+-----------------
+NumPy (Numerical Python) is a Python library for numerical computing.
+Its main feature is the N-dimensional array (ndarray).
+
+Why use NumPy instead of Python lists?
+- Fast numerical operations.
+- Efficient storage for numerical data.
+- Supports multidimensional arrays.
+- Provides mathematical and statistical functions.
+- Supports vectorization (operations without explicit loops).
+
+Import:
+    import numpy as np
+
+
+2. CREATING NUMPY ARRAYS
+------------------------
+    # 1D array
+    a = np.array([1, 2, 3])
+
+    # 2D array
+    b = np.array([[1, 2, 3],
+                  [4, 5, 6]])
+
+    # Array of zeros
+    np.zeros((2, 3))
+
+    # Array of ones
+    np.ones((2, 3))
+
+    # Array filled with a specific value
+    np.full((2, 3), 7)
+
+    # Sequence: start, stop (excluded), step
+    np.arange(1, 10, 2)
+
+    # Equally spaced values
+    np.linspace(0, 1, 5)
+
+    # Identity matrix
+    np.eye(3)
+
+
+3. ARRAY PROPERTIES
+-------------------
+    arr = np.array([[1, 2, 3],
+                    [4, 5, 6]])
+
+    arr.ndim       # Number of dimensions: 2
+    arr.shape      # Shape: (2, 3)
+    arr.size       # Total elements: 6
+    arr.dtype      # Data type of elements
+    arr.itemsize   # Bytes per element
+
+Remember:
+- ndim  = number of dimensions
+- shape = size along each dimension
+- size  = total number of elements
+- dtype = data type
+
+
+4. INDEXING AND SLICING
+-----------------------
+General slicing syntax:
+    arr[start : stop : step]
+
+- start: starting index (default 0)
+- stop: ending index (excluded)
+- step: number of positions to jump (default 1)
+
+1D examples:
+    arr = np.array([10, 20, 30, 40, 50])
+
+    arr[0]       # 10
+    arr[-1]      # 50
+    arr[1:4]     # [20, 30, 40]
+    arr[::2]     # [10, 30, 50] — every 2nd element, starting at index 0
+    arr[1::2]    # [20, 40] — every 2nd element, starting at index 1
+    arr[::-1]    # Reverse the array
+    arr[::-2]    # Reverse, taking every 2nd element
+
+2D examples:
+    arr = np.array([[1, 2, 3],
+                    [4, 5, 6],
+                    [7, 8, 9]])
+
+    arr[0, 1]       # 2
+    arr[1, :]       # [4, 5, 6] — second row
+    arr[:, 1]       # [2, 5, 8] — second column
+    arr[0:2, 1:3]   # [[2, 3], [5, 6]]
+
+Remember:
+    arr[row, column]
+    : means select all elements along that dimension.
+
+
+5. MATHEMATICAL OPERATIONS
+--------------------------
+NumPy performs element-wise operations on arrays of compatible shapes.
+
+    a = np.array([1, 2, 3])
+    b = np.array([4, 5, 6])
+
+    a + b     # [5, 7, 9]
+    a - b     # [-3, -3, -3]
+    a * b     # [4, 10, 18]
+    a / b     # Element-wise division
+    a ** 2    # [1, 4, 9]
+
+Python list + behaves differently:
+    [1, 2, 3] + [4, 5, 6]
+    # [1, 2, 3, 4, 5, 6] (concatenation)
+
+NumPy array + adds corresponding elements.
+
+
+6. BROADCASTING
+---------------
+Broadcasting allows NumPy to perform operations between arrays of compatible shapes.
+
+Example 1:
+    arr = np.array([1, 2, 3])
+    arr + 10
+    # [11, 12, 13]
+
+Example 2:
+    arr = np.array([[1, 2, 3],
+                    [4, 5, 6]])
+
+    arr + np.array([10, 20, 30])
+    # [[11, 22, 33],
+    #  [14, 25, 36]]
+
+Broadcasting compares dimensions from right to left. Dimensions are compatible
+when they are equal or one of them is 1.
+
+
+7. RESHAPING ARRAYS
+-------------------
+    arr = np.arange(1, 13)
+
+    arr.reshape(3, 4)   # Convert to 3 rows and 4 columns
+    arr.reshape(2, 2, 3)
+
+    arr.flatten()       # Flatten to 1D; returns a copy
+    arr.ravel()         # Flatten to 1D; usually returns a view
+    arr.T               # Transpose (for a 2D array)
+
+Important:
+- reshape() changes the shape; total element count must remain the same.
+- flatten() and ravel() make a 1D representation.
+- .T transposes a 2D array.
+
+
+8. AGGREGATE AND STATISTICAL FUNCTIONS
+--------------------------------------
+    arr = np.array([10, 20, 30, 40, 50])
+
+    np.sum(arr)       # 150
+    np.mean(arr)      # 30
+    np.median(arr)    # 30
+    np.min(arr)       # 10
+    np.max(arr)       # 50
+    np.std(arr)       # Standard deviation
+    np.var(arr)       # Variance
+    np.argmin(arr)    # Index of minimum element
+    np.argmax(arr)    # Index of maximum element
+
+The axis parameter:
+    arr = np.array([[1, 2, 3],
+                    [4, 5, 6]])
+
+    np.sum(arr, axis=0)  # [5, 7, 9] — sum down rows, column-wise result
+    np.sum(arr, axis=1)  # [6, 15] — sum across columns, row-wise result
+
+Remember:
+- axis=0: operate down rows; get one result per column.
+- axis=1: operate across columns; get one result per row.
+
+
+9. BOOLEAN INDEXING AND FILTERING
+---------------------------------
+    arr = np.array([10, 20, 30, 40, 50])
+
+    arr[arr > 25]       # [30, 40, 50]
+    arr[arr % 20 == 0]  # [20, 40]
+
+Other useful functions:
+    np.where(arr > 25, 1, 0)  # Replace values based on condition
+    np.any(arr > 40)          # True if at least one element meets condition
+    np.all(arr > 5)           # True if every element meets condition
+    np.unique(arr)            # Sorted unique values
+
+
+10. JOINING AND SPLITTING ARRAYS
+--------------------------------
+Joining:
+    a = np.array([1, 2])
+    b = np.array([3, 4])
+
+    np.concatenate((a, b))  # [1, 2, 3, 4]
+    np.vstack((a, b))       # Stack as rows
+    np.hstack((a, b))       # Stack horizontally
+
+Splitting:
+    arr = np.array([1, 2, 3, 4])
+    np.split(arr, 2)
+
+    # Result:
+    # [array([1, 2]), array([3, 4])]
+
+np.split(array, number_of_sections) requires equal-sized sections.
+
+If the array cannot be divided equally, np.split() raises ValueError.
+
+Use np.array_split() when unequal-sized sections are allowed:
+    arr = np.array([1, 2, 3, 4, 5])
+    np.array_split(arr, 2)
+
+    # Result:
+    # [array([1, 2, 3]), array([4, 5])]
+
+Remember:
+- np.split()      — equal-sized sections required.
+- np.array_split() — sections may have unequal sizes.
+
+Both return a Python list containing NumPy arrays.
+
+
+11. RANDOM NUMBER GENERATION
+----------------------------
+    rng = np.random.default_rng(42)
+
+    rng.random(5)              # 5 random floats in [0, 1)
+    rng.integers(1, 10, 5)     # 5 random integers from 1 to 9
+    rng.normal(0, 1, 5)        # 5 values from normal distribution (mean 0, std 1)
+    rng.choice([1, 2, 3], 5)   # Randomly select 5 values, with replacement by default
+
+Using a seed (42 here) makes the generated sequence reproducible.
+
+
+12. PRACTICE EXERCISES
+----------------------
+Try these without looking at the answers.
+
+1. Create a NumPy array containing numbers from 1 to 20.
+2. Create a 3 x 3 array of zeros.
+3. Extract the second column from a 3 x 3 matrix.
+4. Find all elements greater than 50.
+5. Calculate the mean of each row.
+6. Convert a 1D array of 12 elements into a 3 x 4 matrix.
+7. Find the index of the maximum element.
+8. Add [10, 20, 30] to every row of a 2D array with 3 columns.
+
+Answers:
+1. np.arange(1, 21)
+2. np.zeros((3, 3))
+3. arr[:, 1]
+4. arr[arr > 50]
+5. np.mean(arr, axis=1)
+6. arr.reshape(3, 4)
+7. np.argmax(arr)
+8. arr + np.array([10, 20, 30])
+
+
+13. RECOMMENDED LEARNING ORDER
+------------------------------
+1. Array creation and properties
+2. Indexing and slicing
+3. Mathematical operations
+4. Broadcasting
+5. Reshaping
+6. Aggregations and axis
+7. Boolean indexing
+8. Joining, splitting and random numbers
+
+Study these basics by writing and running the examples yourself. Then move on
+to Pandas, especially if your goal is AI/ML or data engineering.
