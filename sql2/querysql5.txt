@@ -1,0 +1,14 @@
+SELECT *
+FROM (
+    SELECT
+        category,
+        name,
+        units_sold,
+        RANK() OVER (
+            PARTITION BY category
+            ORDER BY units_sold DESC
+        ) AS r
+    FROM product_sales
+) t
+WHERE r <= 3
+ORDER BY category, r;

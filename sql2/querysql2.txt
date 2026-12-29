@@ -1,0 +1,26 @@
+WITH order_totals AS (
+    SELECT
+        o.order_id,
+        o.customer_id,
+        SUM(oi.qty * oi.unit_price) AS total
+    FROM orders o
+    JOIN order_items oi USING (order_id)
+    WHERE o.status = 'COMPLETED'
+    GROUP BY o.order_id, o.customer_id
+),
+customer_spend AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS orders,
+        SUM(total) AS spend
+    FROM order_totals
+    GROUP BY customer_id
+)
+SELECT
+    c.name,
+    cs.orders,
+    cs.spend
+FROM customer_spend cs
+JOIN customers c USING (customer_id)
+ORDER BY cs.spend DESC
+LIMIT 10;

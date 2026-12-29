@@ -1,0 +1,20 @@
+SELECT
+    day,
+    revenue,
+
+    revenue - LAG(revenue) OVER (
+        ORDER BY day
+    ) AS change_vs_prev,
+
+    SUM(revenue) OVER (
+        ORDER BY day
+    ) AS running_total,
+
+    ROUND(
+        AVG(revenue) OVER (
+            ORDER BY day
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+        ), 2
+    ) AS avg_7d
+
+FROM v_completed_revenue;

@@ -1,0 +1,15 @@
+SELECT
+    p.category,
+    DATE_TRUNC('month', o.order_date) AS month,
+    SUM(oi.qty * oi.unit_price) AS revenue
+FROM orders o
+JOIN order_items oi
+    ON oi.order_id = o.order_id
+JOIN products p
+    ON p.product_id = oi.product_id
+WHERE o.status = 'COMPLETED'
+GROUP BY
+    p.category,
+    DATE_TRUNC('month', o.order_date)
+HAVING SUM(oi.qty * oi.unit_price) > 10000
+ORDER BY month, revenue DESC;
